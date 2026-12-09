@@ -5,9 +5,7 @@ description: Checklist of common CI pitfalls to find and fix in a repo's pipelin
 
 # CI cleanup
 
-Go through the repo's CI configuration and its tests against each section below. For every problem, note the file and line, what goes wrong, and the fix. Fix what the user asked you to fix; list the rest.
-
-Start by reading every pipeline file (`.github/workflows/*.yml`, `.gitlab-ci.yml` and its includes, or the repo's equivalent), any scripts they call, and which checks are required on the default branch, if you can see that.
+Check the repo's pipelines (`.github/workflows/*.yml`, `.gitlab-ci.yml` and its includes, or the equivalent), the scripts they call and its tests against each section below. Note which checks the default branch requires, if you can see that, since section 5 and the report depend on it. Fix what the user asked you to fix; list the rest.
 
 Two rules hold throughout:
 

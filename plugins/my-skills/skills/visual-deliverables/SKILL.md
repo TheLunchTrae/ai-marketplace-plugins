@@ -1,6 +1,6 @@
 ---
 name: visual-deliverables
-description: How to deliver mock-ups, screenshots and screen recordings for visual changes, such as sharing them in chat (Playwright screenshots for websites), never committing them or putting them in a PR body, never pushing a branch or opening a PR just to make them, mp4 rather than webm, and using the installed design plugins. Use when planning, building or handing over any UI, website or other visual change.
+description: How to deliver mock-ups, screenshots and screen recordings for visual changes, such as sharing them in chat (Playwright screenshots for websites), never committing them or putting them in a PR body, never pushing a branch or opening a PR just to make them, and mp4 rather than webm. Use when planning, building or handing over any UI, website or other visual change.
 ---
 
 # Visual deliverables
@@ -10,7 +10,7 @@ These rules are for images and videos made so the user can review a change. Asse
 ## 1. Before building: mock-ups
 
 - Make mock-ups of every visual change before building it, and share them in chat. Wait for the user's pick or approval before building, unless they said to go ahead.
-- Use the design plugins and skills installed in the session for UI work (look for design, frontend, accessibility or platform-specific design skills in the skill list) and follow the repo's design source of truth if it has one (for example `DESIGN.md`).
+- Follow the repo's design source of truth if it has one (for example `DESIGN.md`).
 
 ## 2. After building: screenshots
 

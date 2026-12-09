@@ -16,7 +16,7 @@ severity_reason: <the rule from the checklist, and any raise or lower>
 labels: [<only labels the repo has, such as bug and its priority label>]
 machine: <machine name in the doc>
 repro: <the test or script that reproduces it, kept in the audit folder, or code trace>
-checked_by: <verifier could not refute | self-checked>
+checked_by: <verifier could not refute | not independently checked>
 premises: <any behaviour the draft relies on that the repo asserts but you couldn't run, or none>
 ---
 

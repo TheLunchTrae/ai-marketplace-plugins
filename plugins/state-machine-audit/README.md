@@ -16,7 +16,7 @@ codex plugin marketplace add TheLunchTrae/ai-marketplace-plugins
 codex plugin add state-machine-audit@thelunchtrae
 ```
 
-Then ask for it in plain words ("audit this repo for state machines and failure states") or run the skill with `/state-machine-audit:state-machine-audit` in Claude Code or `$state-machine-audit:state-machine-audit` in Codex. Claude Code registers the verifier as a plugin agent; Codex gives the same [verifier instructions](agents/state-machine-verifier.md) to a fresh general-purpose subagent. If subagents are unavailable, the skill records a separate self-check instead.
+Then ask for it in plain words ("audit this repo for state machines and failure states") or run the skill with `/state-machine-audit:state-machine-audit` in Claude Code or `$state-machine-audit:state-machine-audit` in Codex. Claude Code registers the verifier as a plugin agent; Codex gives the same [verifier instructions](agents/state-machine-verifier.md) to a fresh general-purpose subagent. If subagents are unavailable, the drafts and report say that no independent check ran.
 
 ## What it does
 

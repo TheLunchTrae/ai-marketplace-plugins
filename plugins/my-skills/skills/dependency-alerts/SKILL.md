@@ -29,7 +29,7 @@ Stop at the first step that fixes it.
 2. **Transitive dependency:** update the direct dependency that pulls it in to a release that depends on a fixed version. If the version range already allows a fixed version, refreshing the lockfile for that package is enough (for example `npm update <pkg>`, `pnpm update <pkg>`, `composer update <pkg> --with-dependencies`).
 3. **Override as a last resort:** use a package-manager override (npm `overrides`, Yarn `resolutions`, `pnpm.overrides`, a pip constraints file, or for Composer a root `conflict` entry or a direct requirement) only when no released update of the direct dependency fixes it. Say in the PR which upstream release will let the override go.
 
-After any change, run the repo's install, build and tests, and confirm every copy of the package now resolves to a fixed version in the lockfile.
+An alert is fixed when every copy of the package in the lockfile resolves to a fixed version and the repo's install, build and tests still pass.
 
 ## Reporting
 

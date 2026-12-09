@@ -15,8 +15,6 @@ It produces three things:
 
 Work in the user's working tree. Write the doc and the guidance there; never commit, push, file issues or open PRs unless the user asks. Issue drafts, notes and the report go outside the repo (see Step 6). Brief every subagent you start as read-only: no edits to tracked files, commits, pushes or issues, notes written only to the audit folder. Where you can't start subagents, do the same work inline; only Step 4 needs a fallback of its own. If a write to the audit folder is refused, by you or a subagent, put that file's content in the reply instead and say so.
 
-The audit is language-agnostic. Read the code as it is: the language's own idioms decide what a state looks like (a Rust `Option`, a C# nullable, a Swift optional and a TypeScript `undefined` are the same signal).
-
 ## Step 0: Scope and what exists
 
 - Scope: audit the whole repo unless the user named a part. Don't stop to ask; say what you covered. For a monorepo too large to read in one pass, cover it by area with subagents (Step 1) rather than narrowing it.
@@ -59,18 +57,7 @@ Trace transitions from the code, not from names or comments. Every claim cites t
 
 ## Step 3: Look for failure states
 
-Check every machine against every section of [references/failure-checklist.md](references/failure-checklist.md), one machine at a time, and write down the answer to each question, not only the ones that look promising, in `notes/<machine>.md` in the audit folder. Most real findings are in the places a quick read skips: a retry that waits on an event, a list that only grows, feedback that only one client shows. For more than a handful of machines, give each subagent a few machines, the checklist and the code, and merge their candidates. The main kinds:
-
-- **Stuck**: a reachable state with no way out short of a restart (a cache that keeps a rejection, a flag never cleared on error, a page with no way back).
-- **Missing exits**: no error, cancel, timeout or retry path where the outside world can fail or the user can leave.
-- **Lost work**: a transition that drops unsaved edits, a pending write, or a result in hand (a refreshed token the store refused).
-- **Races and ordering**: overlapping work, events arriving in either order, stale messages acting on a newer state, check-then-act across an await.
-- **Impossible combinations**: field values that name no state but are reachable.
-- **Leaks and outliving**: resources, listeners, windows, files or processes not released, or state that outlives its process or owner.
-- **Unreachable or dead states**: a state the code handles that nothing can reach, which usually means a missing transition elsewhere.
-- **Silent failure**: a failure the user never hears about, so they can't recover, including feedback that only some clients or surfaces show.
-- **Stale memory**: state that only grows or is never cleared, which keeps deciding behaviour after the thing it recorded has gone.
-- **Broken promises**: behaviour that contradicts what the README or docs tell users.
+Check every machine against every section of [references/failure-checklist.md](references/failure-checklist.md), one machine at a time, and write down the answer to each question, not only the ones that look promising, in `notes/<machine>.md` in the audit folder. Most real findings are in the places a quick read skips: a retry that waits on an event, a list that only grows, feedback that only one client shows. For more than a handful of machines, give each subagent a few machines, the checklist and the code, and merge their candidates.
 
 Write each candidate as: the machine, how to reach the state (numbered steps), the code at each step, what goes wrong, and who sees it.
 
@@ -94,7 +81,7 @@ Have a fresh subagent try to refute each confirmed candidate before it becomes a
 - `unconfirmed`: move it to Unconfirmed with the gap the verifier named.
 - `refuted`: move it to Set aside with what prevents it.
 
-If no tool for starting subagents is available, run the refutation yourself as a separate pass after all candidates are written, record it as `checked_by: self-checked` in the draft, and say in the report that no independent check ran.
+If no tool for starting subagents is available, a candidate confirmed by your own test or trace is drafted as it stands: record `checked_by: not independently checked` in the draft and say in the report that no independent check ran. A second pass over your own trace adds no independence.
 
 ## Step 5: Write the doc and the guidance
 

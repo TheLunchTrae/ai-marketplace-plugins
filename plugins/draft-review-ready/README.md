@@ -46,7 +46,7 @@ The skill name, marker lines, `PR_WORKFLOW_*` variables and the `~/.claude/pr-wo
 
 ## What's in it
 
-- `skills/pr-workflow/SKILL.md`: the rules agents follow for issues, commits, PR descriptions, the review loop (including what the reviewer checks), stacked PRs, visual changes and links.
+- `skills/pr-workflow/SKILL.md`: the rules agents follow for issues, commits, PR descriptions, the review loop (including what the reviewer checks) and links. Stacked PRs, visual deliverables and dependency alerts are covered by skills in [Trae's Skills](../my-skills) (`my-skills`).
 - `hooks/hooks.json` (Claude), `hooks/codex.json` (Codex) and `scripts/pr-workflow.mjs`: the hooks that track review state and block stopping.
 
 ## How the hook decides

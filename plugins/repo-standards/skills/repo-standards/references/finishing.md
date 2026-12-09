@@ -1,6 +1,6 @@
 # Finishing by hand
 
-The script does the copying. Most of the work is here. Go through every item the script's report lists, then this page.
+The script does the copying. Most of the work is here.
 
 ## Merges
 
