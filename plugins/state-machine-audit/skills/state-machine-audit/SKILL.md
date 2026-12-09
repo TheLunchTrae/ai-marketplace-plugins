@@ -73,7 +73,7 @@ Have a fresh subagent try to refute each candidate you've reproduced or traced b
 - `unconfirmed`: move it to Unconfirmed with the gap the verifier named.
 - `refuted`: move it to Set aside with what prevents it.
 
-If no tool for starting subagents is available, a candidate confirmed by your own test or trace is drafted as it stands: record `checked_by: not independently checked` in the draft and say in the report that no independent check ran. A second pass over your own trace adds no independence.
+If you can't start a subagent, a candidate confirmed by your own test or trace is drafted as it stands: record `checked_by: not independently checked` in the draft and say in the report that no independent check ran. A second pass over your own trace adds no independence.
 
 ## Step 5: Write the doc and the guidance
 

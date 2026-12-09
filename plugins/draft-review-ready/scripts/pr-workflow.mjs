@@ -420,7 +420,7 @@ export function stopDecision(input) {
     reason:
       `pr-workflow: the review loop isn't finished for PRs opened in this session:\n${list}\n\n` +
       `Finish it before ending the turn: have an independent reviewer subagent review the PR, fix what it finds, ` +
-      `have it re-check, and once it approves, the PR has no conflicts and its draft checks pass, mark it ready. Report progress from the shell with ` +
+      `have it re-check, and once it approves, the PR has no conflicts and the checks that run on drafts pass, mark it ready. Report progress from the shell with ` +
       `echo "pr-workflow: <reviewing|approved|ready> <pr-url>". Ending the turn while a background reviewer or CI watch runs is fine.\n` +
       `If you're blocked on the user or something external, report it, then stop: ` +
       `echo "pr-workflow: waiting <pr-url> <what you're waiting on>". If the PR was merged, closed or handed off: ` +
