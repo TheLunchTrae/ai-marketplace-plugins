@@ -1,6 +1,6 @@
 # Draft-Review-Ready PR Workflow
 
-I use this plugin for a strict pull request workflow: every PR opens as a draft, gets an independent reviewer agent with a fix and re-check loop, and is marked ready only after the reviewer approves. The reviewer also checks the state machines the diff adds or changes; for a full audit I use [State Machine Audit](https://github.com/TheLunchTrae/ai-marketplace-plugins/tree/main/plugins/state-machine-audit). A Stop hook keeps the session from ending its turn while that loop is unfinished.
+I use this plugin for a strict pull request workflow: every PR opens as a draft, gets an independent reviewer agent with a fix and re-check loop, and is marked ready only after the reviewer approves. The reviewer also checks the state machines the diff adds or changes; for a full audit I use [State Machine Audit](https://github.com/TheLunchTrae/ai-marketplace-plugins/tree/main/plugins/state-machine-audit). A Stop hook keeps the session from ending its turn while that loop is unfinished. I install it alongside [Trae's Skills](https://github.com/TheLunchTrae/ai-marketplace-plugins/tree/main/plugins/my-skills) (`my-skills`), which has my rules for stacked PRs, visual deliverables and dependency alerts.
 
 Install in Claude Code:
 
@@ -46,7 +46,7 @@ The skill name, marker lines, `PR_WORKFLOW_*` variables and the `~/.claude/pr-wo
 
 ## What's in it
 
-- `skills/pr-workflow/SKILL.md`: the rules agents follow for issues, commits, PR descriptions, the review loop (including what the reviewer checks), stacked PRs, visual changes and links.
+- `skills/pr-workflow/SKILL.md`: the rules agents follow for issues, commits, PR descriptions, the review loop (including what the reviewer checks) and links.
 - `hooks/hooks.json` (Claude), `hooks/codex.json` (Codex) and `scripts/pr-workflow.mjs`: the hooks that track review state and block stopping.
 
 ## How the hook decides

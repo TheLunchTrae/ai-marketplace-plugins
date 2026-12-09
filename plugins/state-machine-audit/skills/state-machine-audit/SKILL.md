@@ -15,12 +15,10 @@ It produces three things:
 
 Work in the user's working tree. Write the doc and the guidance there; never commit, push, file issues or open PRs unless the user asks. Issue drafts, notes and the report go outside the repo (see Step 6). Brief every subagent you start as read-only: no edits to tracked files, commits, pushes or issues, notes written only to the audit folder. Where you can't start subagents, do the same work inline; only Step 4 needs a fallback of its own. If a write to the audit folder is refused, by you or a subagent, put that file's content in the reply instead and say so.
 
-The audit is language-agnostic. Read the code as it is: the language's own idioms decide what a state looks like (a Rust `Option`, a C# nullable, a Swift optional and a TypeScript `undefined` are the same signal).
-
 ## Step 0: Scope and what exists
 
 - Scope: audit the whole repo unless the user named a part. Don't stop to ask; say what you covered. For a monorepo too large to read in one pass, cover it by area with subagents (Step 1) rather than narrowing it.
-- Look for an existing state machines doc (`docs/state-machines.md`, `docs/developer/state-machines.md`, a wiki folder page, an architecture doc with a states section) and an existing `AGENTS.md` (or `CLAUDE.md`) section. If one exists, this is a **re-audit**: check the doc against the code, fix drift, and look for machines and failures it misses. Keep its format.
+- Look for an existing state machines doc (`docs/state-machines.md`, `docs/developer/state-machines.md`, a wiki folder page, an architecture doc with a states section) and an existing `AGENTS.md` (or `CLAUDE.md`) section. If one exists, this is a re-audit: check the doc against the code, fix drift, and look for machines and failures it misses. Keep its format.
 - Look for linked shared conventions (an org `.github` repo's agent guidance). Follow them and link them; don't restate them. If a link can't be read, note it for Step 5.
 - Read the repo's own doc rules (in `AGENTS.md`, `CONTRIBUTING.md` and the like). They win over this skill on where docs go, their audience and what stays out of them.
 - Look for a previous audit report (the newest dated folder under the repo's audit folder from Step 6, or wherever the user says) and read its Unconfirmed and Set aside sections, so you recheck rather than rediscover them.
@@ -29,15 +27,7 @@ The audit is language-agnostic. Read the code as it is: the language's own idiom
 
 ## Step 1: Inventory the machines
 
-Find every candidate. [references/finding-machines.md](references/finding-machines.md) lists the signals to search for and the search patterns by language. In short:
-
-- Status, phase, mode or kind fields and enums, and booleans that change over time (`isLoading`, `started`, `dirty`, `pending`).
-- Nullable or optional fields that are set and cleared (a handle, a current session, a pending promise).
-- Caches and memoized promises, especially ones that keep a failure or never evict.
-- Async lifecycles: tasks, promises, threads, subscriptions, timers, retries, watchers, child processes, and their cancellation.
-- UI flows: pages, dialogs, wizards, forms with unsaved edits, navigation stacks.
-- Persisted state: files, keychain or kv entries, databases, lock files, temp files, and anything that outlives the process.
-- Messages between threads or processes, and the IDs or generations that guard against stale ones.
+Find every candidate: search for every signal in [references/finding-machines.md](references/finding-machines.md), adapting its patterns to the repo's languages.
 
 Group fields that change together into one machine. A machine is named for what it tracks ("Sign-in", "Capture slot", "Snippet capture cache"), and owned by a file and symbol.
 
@@ -59,18 +49,7 @@ Trace transitions from the code, not from names or comments. Every claim cites t
 
 ## Step 3: Look for failure states
 
-Check every machine against every section of [references/failure-checklist.md](references/failure-checklist.md), one machine at a time, and write down the answer to each question, not only the ones that look promising, in `notes/<machine>.md` in the audit folder. Most real findings are in the places a quick read skips: a retry that waits on an event, a list that only grows, feedback that only one client shows. For more than a handful of machines, give each subagent a few machines, the checklist and the code, and merge their candidates. The main kinds:
-
-- **Stuck**: a reachable state with no way out short of a restart (a cache that keeps a rejection, a flag never cleared on error, a page with no way back).
-- **Missing exits**: no error, cancel, timeout or retry path where the outside world can fail or the user can leave.
-- **Lost work**: a transition that drops unsaved edits, a pending write, or a result in hand (a refreshed token the store refused).
-- **Races and ordering**: overlapping work, events arriving in either order, stale messages acting on a newer state, check-then-act across an await.
-- **Impossible combinations**: field values that name no state but are reachable.
-- **Leaks and outliving**: resources, listeners, windows, files or processes not released, or state that outlives its process or owner.
-- **Unreachable or dead states**: a state the code handles that nothing can reach, which usually means a missing transition elsewhere.
-- **Silent failure**: a failure the user never hears about, so they can't recover, including feedback that only some clients or surfaces show.
-- **Stale memory**: state that only grows or is never cleared, which keeps deciding behaviour after the thing it recorded has gone.
-- **Broken promises**: behaviour that contradicts what the README or docs tell users.
+Check every machine against every section of [references/failure-checklist.md](references/failure-checklist.md), one machine at a time, and write down the answer to each question, not only the ones that look promising, in `notes/<machine>.md` in the audit folder. Most real findings are in the places a quick read skips: a retry that waits on an event, a list that only grows, feedback that only one client shows. For more than a handful of machines, give each subagent a few machines, the checklist and the code, and merge their candidates.
 
 Write each candidate as: the machine, how to reach the state (numbered steps), the code at each step, what goes wrong, and who sees it.
 
@@ -78,7 +57,7 @@ Write each candidate as: the machine, how to reach the state (numbered steps), t
 
 Each candidate is confirmed or unconfirmed, never guessed into an issue.
 
-- **Confirmed**: reproduced by a test or script you ran (preferred, and kept out of the repo unless asked), or traced step by step through the code with every step cited, and an independent check didn't refute it.
+- **Confirmed**: reproduced by a test or script you ran (preferred, and kept out of the repo unless asked), or traced step by step through the code with every step cited and nothing found that prevents it (a guard, a `catch` or `finally` that resets the state, a retry elsewhere, a caller that never takes the path, a host or framework guarantee, a test that covers it); and, where a subagent can be started, the verifier didn't refute it.
 - **Unconfirmed**: depends on host, platform or timing behaviour you couldn't check, on intent the code doesn't settle ("should a held rule fire after its cooldown?"), or on a step you couldn't trace.
 
 Two rules keep real findings out of the unconfirmed pile:
@@ -88,13 +67,13 @@ Two rules keep real findings out of the unconfirmed pile:
 
 Reproduction tests never become part of the repo. Prefer a script outside the repo that imports the repo's code by absolute path, run with the repo as the working directory so its dependencies and config resolve (this works with `node --test`, `python -m pytest <path>` and the like). When the repo's runner only finds tests inside its own roots, as vitest, jest and cargo do, put an untracked file where it looks, named `sma-scratch-<machine-slug>-<n>` plus whatever suffix its test pattern needs, unique per candidate, and delete it when you're done. In Rust, that's a file under `tests/` for the public API. Testing private items needs a temporary `#[cfg(test)]` module inside a tracked file: only you, never a subagent, may add one, only to a file with no local changes, and `git diff` on that file must be empty afterwards. Keep a copy of each repro in the audit folder so the verifier and the draft can cite it.
 
-Have a fresh subagent try to refute each confirmed candidate before it becomes a draft: in Claude Code, the plugin's agent `state-machine-audit:state-machine-verifier`; in Codex or any host where that agent isn't registered, a fresh general-purpose agent given the body of [the verifier instructions](../../agents/state-machine-verifier.md). Resolve that file relative to this skill, not the audited repository, and ignore its Claude-specific `tools` frontmatter. Hand the verifier the candidate, the code and any repro test you wrote, not your reasoning. Verifiers for different candidates can run in parallel. Then act on each verdict:
+Have a fresh subagent try to refute each candidate you've reproduced or traced before it becomes a draft: in Claude Code, the plugin's agent `state-machine-audit:state-machine-verifier`; in Codex or any host where that agent isn't registered, a fresh general-purpose agent given the body of [the verifier instructions](../../agents/state-machine-verifier.md). Resolve that file relative to this skill, not the audited repository, and ignore its Claude-specific `tools` frontmatter. Hand the verifier the candidate, the code and any repro test you wrote, not your reasoning. Verifiers for different candidates can run in parallel. Then act on each verdict:
 
 - `confirmed`: apply its corrections to steps, impact or severity, and draft it. If a correction takes it below Low, move it to Set aside.
 - `unconfirmed`: move it to Unconfirmed with the gap the verifier named.
 - `refuted`: move it to Set aside with what prevents it.
 
-If no tool for starting subagents is available, run the refutation yourself as a separate pass after all candidates are written, record it as `checked_by: self-checked` in the draft, and say in the report that no independent check ran.
+If you can't start a subagent, a candidate confirmed by your own test or trace is drafted as it stands: record `checked_by: not independently checked` in the draft and say in the report that no independent check ran. A second pass over your own trace adds no independence.
 
 ## Step 5: Write the doc and the guidance
 
