@@ -49,11 +49,7 @@ test('both marketplaces expose every self-contained plugin with matching identit
   assert.deepEqual(claude.plugins.filter(isLocal).map((p) => p.name).sort(), directories);
   assert.deepEqual(codex.plugins.filter(isLocal).map((p) => p.name).sort(), directories);
   const personalPlugins = {
-    'state-machine-audit': { displayName: 'State Machine Audit', skills: ['state-machine-audit'] },
     'repo-standards': { displayName: 'Repo Standards', skills: ['repo-standards'] },
-    'ci-cleanup': { displayName: 'CI Cleanup', skills: ['ci-cleanup'] },
-    'native-ui-conventions': { displayName: 'Native UI Conventions', skills: ['native-ui-conventions'] },
-    'pr-merge-hygiene': { displayName: 'PR Merge Hygiene', skills: ['pr-merge-hygiene'] },
     'visual-deliverables': { displayName: 'Visual Deliverables', skills: ['visual-deliverables'] },
   };
   assert.deepEqual(directories, Object.keys(personalPlugins).sort());
@@ -72,14 +68,16 @@ test('both marketplaces expose every self-contained plugin with matching identit
   }
 });
 
-test('both marketplaces link the same single skill of a plugin from another repository', () => {
+test('both marketplaces link the same single skill of each plugin from another repository', () => {
   const claude = read('.claude-plugin/marketplace.json').plugins.filter((p) => !isLocal(p));
   const codex = read('.agents/plugins/marketplace.json').plugins.filter((p) => !isLocal(p));
   assert.deepEqual(claude.map((p) => [p.name, p.source.url, p.skills]), [
     ['untangle-codebase', 'https://github.com/caldoai/skills.git', ['./untangle-codebase']],
+    ['prune-tests', 'https://github.com/caldoai/skills.git', ['./prune-tests']],
   ]);
   assert.deepEqual(codex.map((p) => [p.name, p.source.url, p.skills]), [
     ['untangle-codebase', 'https://github.com/caldoai/skills.git', './skills/untangle-codebase'],
+    ['prune-tests', 'https://github.com/caldoai/skills.git', './skills/prune-tests'],
   ]);
 });
 
@@ -110,9 +108,6 @@ test('Codex discovers every plugin and installs those in this repository', {
     assert.equal(installed.version, native.version);
     for (const skill of fs.readdirSync(path.join(installed.installedPath, native.skills))) {
       assert.ok(fs.existsSync(path.join(installed.installedPath, native.skills, skill, 'SKILL.md')));
-    }
-    if (entry.name === 'state-machine-audit') {
-      assert.ok(fs.existsSync(path.join(installed.installedPath, 'agents/state-machine-verifier.md')));
     }
   }
   assert.equal(cli(['plugin', 'list', '--marketplace', marketplace.name]).installed.length, localPlugins.length);
