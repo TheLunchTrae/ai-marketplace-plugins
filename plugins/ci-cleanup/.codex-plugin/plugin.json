@@ -1,0 +1,24 @@
+{
+  "name": "ci-cleanup",
+  "version": "0.1.0",
+  "description": "Finds and fixes common CI pitfalls: job ordering, clone size, superseded runs, polling instead of completion events, and flaky tests.",
+  "author": {
+    "name": "Trae Stevens"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ci",
+    "github-actions",
+    "gitlab-ci",
+    "flaky-tests"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CI Cleanup",
+    "shortDescription": "Find and fix CI pitfalls",
+    "longDescription": "Finds and fixes common CI pitfalls: job ordering, clone size, superseded runs, polling instead of completion events, and flaky tests.",
+    "developerName": "Trae Stevens",
+    "category": "Developer Tools",
+    "capabilities": []
+  }
+}

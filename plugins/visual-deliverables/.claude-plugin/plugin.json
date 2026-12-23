@@ -1,0 +1,9 @@
+{
+  "name": "visual-deliverables",
+  "displayName": "Visual Deliverables",
+  "version": "0.1.0",
+  "description": "Shares mock-ups, screenshots and videos of visual changes in chat (mp4, never webm) without committing them.",
+  "author": { "name": "Trae Stevens" },
+  "license": "MIT",
+  "keywords": ["screenshots", "mock-ups", "ui"]
+}

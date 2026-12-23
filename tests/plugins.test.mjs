@@ -25,19 +25,19 @@ test('version drift fails checks without writing and regeneration repairs it', (
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'plugin sync with spaces-'));
   t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
   fs.cpSync(root, temp, { recursive: true, filter: (source) => path.basename(source) !== '.git' });
-  const file = 'plugins/my-skills/.claude-plugin/plugin.json';
+  const file = 'plugins/repo-standards/.claude-plugin/plugin.json';
   const canonical = read(file, temp);
   canonical.version = '9.8.7';
   fs.writeFileSync(path.join(temp, file), JSON.stringify(canonical));
   let result = sync(temp, true);
   assert.ifError(result.error);
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /Out of date: plugins\/my-skills\/\.codex-plugin\/plugin.json/);
-  assert.notEqual(read('plugins/my-skills/.codex-plugin/plugin.json', temp).version, '9.8.7');
+  assert.match(result.stderr, /Out of date: plugins\/repo-standards\/\.codex-plugin\/plugin.json/);
+  assert.notEqual(read('plugins/repo-standards/.codex-plugin/plugin.json', temp).version, '9.8.7');
   result = sync(temp);
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(read('plugins/my-skills/.codex-plugin/plugin.json', temp).version, '9.8.7');
+  assert.equal(read('plugins/repo-standards/.codex-plugin/plugin.json', temp).version, '9.8.7');
   assert.equal(sync(temp, true).status, 0);
 });
 
@@ -51,10 +51,11 @@ test('both marketplaces expose every self-contained plugin with matching identit
   const personalPlugins = {
     'state-machine-audit': { displayName: 'State Machine Audit', skills: ['state-machine-audit'] },
     'repo-standards': { displayName: 'Repo Standards', skills: ['repo-standards'] },
-    'my-skills': {
-      displayName: "Trae's Skills",
-      skills: ['ci-cleanup', 'dependency-alerts', 'native-ui-conventions', 'pr-merge-hygiene', 'visual-deliverables'],
-    },
+    'ci-cleanup': { displayName: 'CI Cleanup', skills: ['ci-cleanup'] },
+    'dependency-alerts': { displayName: 'Dependency Alerts', skills: ['dependency-alerts'] },
+    'native-ui-conventions': { displayName: 'Native UI Conventions', skills: ['native-ui-conventions'] },
+    'pr-merge-hygiene': { displayName: 'PR Merge Hygiene', skills: ['pr-merge-hygiene'] },
+    'visual-deliverables': { displayName: 'Visual Deliverables', skills: ['visual-deliverables'] },
   };
   assert.deepEqual(directories, Object.keys(personalPlugins).sort());
   for (const entry of codex.plugins.filter(isLocal)) {

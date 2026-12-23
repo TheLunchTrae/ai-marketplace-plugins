@@ -6,15 +6,9 @@ My plugins, published from this repository as a marketplace named `thelunchtrae`
 
 ### Codex app
 
-Add `https://github.com/TheLunchTrae/ai-marketplace-plugins` as a marketplace in the app's Plugins settings. The marketplace appears as **Trae's Agent Plugins** (`thelunchtrae`). Install these three plugins to get all seven of my personal cloud skills:
+Add `https://github.com/TheLunchTrae/ai-marketplace-plugins` as a marketplace in the app's Plugins settings. The marketplace appears as **Trae's Agent Plugins** (`thelunchtrae`). Install the plugins from the [list below](#plugins).
 
-| Display name | Plugin ID | Included skills |
-| --- | --- | --- |
-| State Machine Audit | `state-machine-audit` | State machine audit |
-| Repo Standards | `repo-standards` | Repo standards |
-| Trae's Skills | `my-skills` | CI cleanup, dependency alerts, native UI conventions, PR merge hygiene, visual deliverables |
-
-The display names match my personal cloud plugins, and the existing plugin IDs stay the same. When moving from cloud installs, reinstall these plugins from the `thelunchtrae` marketplace, remove the old cloud installations, and start a new session so the skills load once. The repository's three plugins are the maintained source for these workflows.
+When moving from cloud installs, reinstall these plugins from the `thelunchtrae` marketplace, remove the old cloud installations, and start a new session so the skills load once.
 
 ### Claude Code
 
@@ -22,12 +16,16 @@ The display names match my personal cloud plugins, and the existing plugin IDs s
 /plugin marketplace add TheLunchTrae/ai-marketplace-plugins
 /plugin install state-machine-audit@thelunchtrae
 /plugin install repo-standards@thelunchtrae
-/plugin install my-skills@thelunchtrae
+/plugin install ci-cleanup@thelunchtrae
+/plugin install dependency-alerts@thelunchtrae
+/plugin install native-ui-conventions@thelunchtrae
+/plugin install pr-merge-hygiene@thelunchtrae
+/plugin install visual-deliverables@thelunchtrae
 ```
 
 Plugins update when their `version` in `plugin.json` changes. Turn on auto-update for this marketplace in `/plugin`, or run `/plugin marketplace update thelunchtrae`.
 
-I removed `draft-review-ready` (originally `pr-workflow`). See [Removed plugins](#removed-plugins) if you have it installed.
+I removed `draft-review-ready` (originally `pr-workflow`) and split `my-skills` into one plugin per skill. See [Removed plugins](#removed-plugins) if you have either installed.
 
 ### Codex
 
@@ -37,7 +35,11 @@ Use a Codex release with native plugin marketplace support (`codex plugin --help
 codex plugin marketplace add TheLunchTrae/ai-marketplace-plugins
 codex plugin add state-machine-audit@thelunchtrae
 codex plugin add repo-standards@thelunchtrae
-codex plugin add my-skills@thelunchtrae
+codex plugin add ci-cleanup@thelunchtrae
+codex plugin add dependency-alerts@thelunchtrae
+codex plugin add native-ui-conventions@thelunchtrae
+codex plugin add pr-merge-hygiene@thelunchtrae
+codex plugin add visual-deliverables@thelunchtrae
 ```
 
 Start a new session after installing. Ask for a skill in plain words or select it with `$` in Codex's skill picker, for example `$state-machine-audit:state-machine-audit`.
@@ -48,27 +50,33 @@ To update the Git marketplace, run `codex plugin marketplace upgrade thelunchtra
 
 - [State Machine Audit](plugins/state-machine-audit) (`state-machine-audit`): finds implicit state machines and their failure states, writes a state machines doc and agent guidance, and drafts one issue per confirmed failure.
 - [Repo Standards](plugins/repo-standards) (`repo-standards`): sets up formatting, linting, tests and CI gates in a repo from the KrishRVH/standards catalog.
-- [Trae's Skills](plugins/my-skills) (`my-skills`): my general-purpose skills, so they come with me to any session. See its README for how to add one.
+- [CI Cleanup](plugins/ci-cleanup/skills/ci-cleanup/SKILL.md) (`ci-cleanup`): finds and fixes common CI pitfalls: job ordering, clone size, superseded runs, polling instead of completion events, and flaky tests.
+- [Dependency Alerts](plugins/dependency-alerts/skills/dependency-alerts/SKILL.md) (`dependency-alerts`): fixes vulnerable dependency alerts by updating rather than overriding, and leaves dev-only alerts for me to dismiss.
+- [Native UI Conventions](plugins/native-ui-conventions/skills/native-ui-conventions/SKILL.md) (`native-ui-conventions`): follows each platform's UI conventions, starting with per-platform casing (Title Case on macOS, sentence case on Windows).
+- [PR Merge Hygiene](plugins/pr-merge-hygiene/skills/pr-merge-hygiene/SKILL.md) (`pr-merge-hygiene`): keeps pull requests mergeable under squash merging: no stacking, conflict checks before ready and after other merges, and version bumps in the same PR.
+- [Visual Deliverables](plugins/visual-deliverables/skills/visual-deliverables/SKILL.md) (`visual-deliverables`): shares mock-ups, screenshots and videos of visual changes in chat (mp4, never webm) without committing them.
 
 ## Removed plugins
 
-`draft-review-ready` (originally `pr-workflow`) is gone. Update the marketplace, then uninstall the leftover copy.
+`draft-review-ready` (originally `pr-workflow`) is gone. `my-skills` is now five plugins, one per skill: `ci-cleanup`, `dependency-alerts`, `native-ui-conventions`, `pr-merge-hygiene` and `visual-deliverables`. Update the marketplace, uninstall the leftover copies, then install the new plugins you want.
 
-In Claude Code, the marketplace update disables it and the uninstall removes it:
+In Claude Code, the marketplace update disables the old plugins and the uninstall removes them:
 
 ```
 /plugin marketplace update thelunchtrae
 /plugin uninstall draft-review-ready@thelunchtrae
+/plugin uninstall my-skills@thelunchtrae
 ```
 
-In Codex, an installed copy stays enabled until it's removed, even though the marketplace no longer lists it:
+In Codex, installed copies stay enabled until they're removed, even though the marketplace no longer lists them:
 
 ```sh
 codex plugin marketplace upgrade thelunchtrae
 codex plugin remove draft-review-ready@thelunchtrae
+codex plugin remove my-skills@thelunchtrae
 ```
 
-Its saved review state in `~/.claude/pr-workflow/` and `~/.codex/pr-workflow/` can be deleted too.
+`draft-review-ready`'s saved review state in `~/.claude/pr-workflow/` and `~/.codex/pr-workflow/` can be deleted too.
 
 ## Host differences
 
@@ -104,7 +112,7 @@ node --test
 ```
 
 1. Edit a plugin's shared skills or scripts. Keep supporting files inside that plugin and resolve script paths from the loaded skill's absolute path, not the user's working directory or a host-specific environment variable.
-2. Bump that plugin's version in `.claude-plugin/plugin.json`. For a new plugin, also add it to `.claude-plugin/marketplace.json` and give it a short Codex subtitle in `scripts/sync-plugins.mjs`.
+2. Bump that plugin's version in `.claude-plugin/plugin.json`. For a new skill, make a plugin of its own with the skill in `plugins/<name>/skills/<name>/SKILL.md`. For any new plugin, also add it to `.claude-plugin/marketplace.json`, give it a short Codex subtitle in `scripts/sync-plugins.mjs`, and add it to `personalPlugins` in `tests/plugins.test.mjs`.
 3. Run the commands above. When Claude Code is available, also run `claude plugin validate .` and `claude plugin validate plugins/<name>` for each changed plugin. CI checks metadata sync and runs the tests.
 4. Commit the source and generated metadata together, then push the reviewed changes to the repository's default branch. That publishes the same revision to both Git marketplaces; no repository rename or separate source copy is needed.
 
