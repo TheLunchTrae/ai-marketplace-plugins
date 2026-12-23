@@ -20,6 +20,21 @@
       "displayName": "Trae's Skills",
       "source": "./plugins/my-skills",
       "description": "My general-purpose skills, in one plugin so they come with me to any session."
+    },
+    {
+      "name": "untangle-codebase",
+      "displayName": "Untangle Codebase",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/caldoai/skills.git",
+        "path": "skills"
+      },
+      "strict": false,
+      "skills": ["./untangle-codebase"],
+      "description": "Untangle a whole codebase in one pass, so agents working in it read less per change, break less without noticing, and debug faster.",
+      "author": { "name": "Maze" },
+      "homepage": "https://github.com/caldoai/skills",
+      "license": "MIT"
     }
   ],
   "renames": {

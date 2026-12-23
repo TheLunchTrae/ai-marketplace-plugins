@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (file, base = root) => JSON.parse(fs.readFileSync(path.join(base, file), 'utf8'));
+const isLocal = (entry) => typeof entry.source === 'string' || entry.source.source === 'local';
 function sync(base, check = false) {
   return spawnSync(process.execPath, [path.join(base, 'scripts/sync-plugins.mjs'), ...(check ? ['--check'] : [])], {
     cwd: os.tmpdir(), encoding: 'utf8', timeout: 5000,
@@ -45,8 +46,8 @@ test('both marketplaces expose every self-contained plugin with matching identit
   const codex = read('.agents/plugins/marketplace.json');
   assert.equal(codex.name, claude.name);
   const directories = fs.readdirSync(path.join(root, 'plugins')).sort();
-  assert.deepEqual(claude.plugins.map((p) => p.name).sort(), directories);
-  assert.deepEqual(codex.plugins.map((p) => p.name).sort(), directories);
+  assert.deepEqual(claude.plugins.filter(isLocal).map((p) => p.name).sort(), directories);
+  assert.deepEqual(codex.plugins.filter(isLocal).map((p) => p.name).sort(), directories);
   const personalPlugins = {
     'state-machine-audit': { displayName: 'State Machine Audit', skills: ['state-machine-audit'] },
     'repo-standards': { displayName: 'Repo Standards', skills: ['repo-standards'] },
@@ -56,8 +57,7 @@ test('both marketplaces expose every self-contained plugin with matching identit
     },
   };
   assert.deepEqual(directories, Object.keys(personalPlugins).sort());
-  for (const entry of codex.plugins) {
-    assert.equal(entry.source.source, 'local');
+  for (const entry of codex.plugins.filter(isLocal)) {
     const pluginRoot = path.join(root, entry.source.path);
     const native = read('.codex-plugin/plugin.json', pluginRoot);
     const original = read('.claude-plugin/plugin.json', pluginRoot);
@@ -72,8 +72,19 @@ test('both marketplaces expose every self-contained plugin with matching identit
   }
 });
 
+test('both marketplaces link the same single skill of a plugin from another repository', () => {
+  const claude = read('.claude-plugin/marketplace.json').plugins.filter((p) => !isLocal(p));
+  const codex = read('.agents/plugins/marketplace.json').plugins.filter((p) => !isLocal(p));
+  assert.deepEqual(claude.map((p) => [p.name, p.source.url, p.skills]), [
+    ['untangle-codebase', 'https://github.com/caldoai/skills.git', ['./untangle-codebase']],
+  ]);
+  assert.deepEqual(codex.map((p) => [p.name, p.source.url, p.skills]), [
+    ['untangle-codebase', 'https://github.com/caldoai/skills.git', './skills/untangle-codebase'],
+  ]);
+});
+
 const codexProbe = spawnSync('codex', ['--version'], { encoding: 'utf8', timeout: 5000 });
-test('Codex discovers and installs every plugin from the shared Git marketplace layout', {
+test('Codex discovers every plugin and installs those in this repository', {
   skip: codexProbe.error?.code === 'ENOENT' ? 'Codex CLI is not installed' : false,
 }, (t) => {
   assert.ifError(codexProbe.error);
@@ -92,7 +103,8 @@ test('Codex discovers and installs every plugin from the shared Git marketplace 
   const marketplace = read('.agents/plugins/marketplace.json');
   const available = cli(['plugin', 'list', '--marketplace', marketplace.name, '--available']).available;
   assert.deepEqual(available.map((p) => p.name).sort(), marketplace.plugins.map((p) => p.name).sort());
-  for (const entry of marketplace.plugins) {
+  const localPlugins = marketplace.plugins.filter(isLocal);
+  for (const entry of localPlugins) {
     const installed = cli(['plugin', 'add', `${entry.name}@${marketplace.name}`]);
     const native = read('.codex-plugin/plugin.json', installed.installedPath);
     assert.equal(installed.version, native.version);
@@ -103,5 +115,5 @@ test('Codex discovers and installs every plugin from the shared Git marketplace 
       assert.ok(fs.existsSync(path.join(installed.installedPath, 'agents/state-machine-verifier.md')));
     }
   }
-  assert.equal(cli(['plugin', 'list', '--marketplace', marketplace.name]).installed.length, marketplace.plugins.length);
+  assert.equal(cli(['plugin', 'list', '--marketplace', marketplace.name]).installed.length, localPlugins.length);
 });

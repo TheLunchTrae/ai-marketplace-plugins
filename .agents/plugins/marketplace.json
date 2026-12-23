@@ -39,6 +39,29 @@
         "authentication": "ON_USE"
       },
       "category": "Developer Tools"
+    },
+    {
+      "name": "untangle-codebase",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/caldoai/skills.git"
+      },
+      "skills": "./skills/untangle-codebase",
+      "description": "Untangle a whole codebase in one pass, so agents working in it read less per change, break less without noticing, and debug faster.",
+      "author": {
+        "name": "Maze"
+      },
+      "homepage": "https://github.com/caldoai/skills",
+      "license": "MIT",
+      "interface": {
+        "displayName": "Untangle Codebase",
+        "developerName": "Maze"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
     }
   ]
 }
