@@ -17,7 +17,6 @@ When moving from cloud installs, reinstall these plugins from the `thelunchtrae`
 /plugin install state-machine-audit@thelunchtrae
 /plugin install repo-standards@thelunchtrae
 /plugin install ci-cleanup@thelunchtrae
-/plugin install dependency-alerts@thelunchtrae
 /plugin install native-ui-conventions@thelunchtrae
 /plugin install pr-merge-hygiene@thelunchtrae
 /plugin install visual-deliverables@thelunchtrae
@@ -25,7 +24,7 @@ When moving from cloud installs, reinstall these plugins from the `thelunchtrae`
 
 Plugins update when their `version` in `plugin.json` changes. Turn on auto-update for this marketplace in `/plugin`, or run `/plugin marketplace update thelunchtrae`.
 
-I removed `draft-review-ready` (originally `pr-workflow`) and split `my-skills` into one plugin per skill. See [Removed plugins](#removed-plugins) if you have either installed.
+I removed `draft-review-ready` (originally `pr-workflow`) and `dependency-alerts`, and split `my-skills` into one plugin per skill. See [Removed plugins](#removed-plugins) if you have any of them installed.
 
 ### Codex
 
@@ -36,7 +35,6 @@ codex plugin marketplace add TheLunchTrae/ai-marketplace-plugins
 codex plugin add state-machine-audit@thelunchtrae
 codex plugin add repo-standards@thelunchtrae
 codex plugin add ci-cleanup@thelunchtrae
-codex plugin add dependency-alerts@thelunchtrae
 codex plugin add native-ui-conventions@thelunchtrae
 codex plugin add pr-merge-hygiene@thelunchtrae
 codex plugin add visual-deliverables@thelunchtrae
@@ -51,14 +49,13 @@ To update the Git marketplace, run `codex plugin marketplace upgrade thelunchtra
 - [State Machine Audit](plugins/state-machine-audit) (`state-machine-audit`): finds implicit state machines and their failure states, writes a state machines doc and agent guidance, and drafts one issue per confirmed failure.
 - [Repo Standards](plugins/repo-standards) (`repo-standards`): sets up formatting, linting, tests and CI gates in a repo from the KrishRVH/standards catalog.
 - [CI Cleanup](plugins/ci-cleanup/skills/ci-cleanup/SKILL.md) (`ci-cleanup`): finds and fixes common CI pitfalls: job ordering, clone size, superseded runs, polling instead of completion events, and flaky tests.
-- [Dependency Alerts](plugins/dependency-alerts/skills/dependency-alerts/SKILL.md) (`dependency-alerts`): fixes vulnerable dependency alerts by updating rather than overriding, and leaves dev-only alerts for me to dismiss.
 - [Native UI Conventions](plugins/native-ui-conventions/skills/native-ui-conventions/SKILL.md) (`native-ui-conventions`): follows each platform's UI conventions, starting with per-platform casing (Title Case on macOS, sentence case on Windows).
 - [PR Merge Hygiene](plugins/pr-merge-hygiene/skills/pr-merge-hygiene/SKILL.md) (`pr-merge-hygiene`): keeps pull requests mergeable under squash merging: no stacking, conflict checks before ready and after other merges, and version bumps in the same PR.
 - [Visual Deliverables](plugins/visual-deliverables/skills/visual-deliverables/SKILL.md) (`visual-deliverables`): shares mock-ups, screenshots and videos of visual changes in chat (mp4, never webm) without committing them.
 
 ## Removed plugins
 
-`draft-review-ready` (originally `pr-workflow`) is gone. `my-skills` is now five plugins, one per skill: `ci-cleanup`, `dependency-alerts`, `native-ui-conventions`, `pr-merge-hygiene` and `visual-deliverables`. Update the marketplace, uninstall the leftover copies, then install the new plugins you want.
+`draft-review-ready` (originally `pr-workflow`) and `dependency-alerts` are gone. `my-skills` is now four plugins, one per skill: `ci-cleanup`, `native-ui-conventions`, `pr-merge-hygiene` and `visual-deliverables`. Update the marketplace, uninstall the leftover copies, then install the new plugins you want.
 
 In Claude Code, the marketplace update disables the old plugins and the uninstall removes them:
 
@@ -66,6 +63,7 @@ In Claude Code, the marketplace update disables the old plugins and the uninstal
 /plugin marketplace update thelunchtrae
 /plugin uninstall draft-review-ready@thelunchtrae
 /plugin uninstall my-skills@thelunchtrae
+/plugin uninstall dependency-alerts@thelunchtrae
 ```
 
 In Codex, installed copies stay enabled until they're removed, even though the marketplace no longer lists them:
@@ -74,6 +72,7 @@ In Codex, installed copies stay enabled until they're removed, even though the m
 codex plugin marketplace upgrade thelunchtrae
 codex plugin remove draft-review-ready@thelunchtrae
 codex plugin remove my-skills@thelunchtrae
+codex plugin remove dependency-alerts@thelunchtrae
 ```
 
 `draft-review-ready`'s saved review state in `~/.claude/pr-workflow/` and `~/.codex/pr-workflow/` can be deleted too.

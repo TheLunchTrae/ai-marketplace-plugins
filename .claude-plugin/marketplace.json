@@ -22,12 +22,6 @@
       "description": "Finds and fixes common CI pitfalls: job ordering, clone size, superseded runs, polling instead of completion events, and flaky tests."
     },
     {
-      "name": "dependency-alerts",
-      "displayName": "Dependency Alerts",
-      "source": "./plugins/dependency-alerts",
-      "description": "Fixes vulnerable dependency alerts by updating rather than overriding, and leaves dev-only alerts for me to dismiss."
-    },
-    {
       "name": "native-ui-conventions",
       "displayName": "Native UI Conventions",
       "source": "./plugins/native-ui-conventions",
@@ -64,6 +58,7 @@
   "renames": {
     "pr-workflow": "draft-review-ready",
     "draft-review-ready": null,
-    "my-skills": null
+    "my-skills": null,
+    "dependency-alerts": null
   }
 }

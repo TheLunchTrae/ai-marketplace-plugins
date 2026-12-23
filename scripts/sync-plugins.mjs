@@ -18,7 +18,6 @@ const presentation = {
   'state-machine-audit': 'Audit state machine failures',
   'repo-standards': 'Apply repository standards',
   'ci-cleanup': 'Find and fix CI pitfalls',
-  'dependency-alerts': 'Fix vulnerable dependencies',
   'native-ui-conventions': 'Follow platform UI conventions',
   'pr-merge-hygiene': 'Keep pull requests mergeable',
   'visual-deliverables': 'Share visuals for UI changes',
