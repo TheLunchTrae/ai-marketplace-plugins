@@ -4,34 +4,10 @@
   "metadata": { "description": "Trae's plugins." },
   "plugins": [
     {
-      "name": "state-machine-audit",
-      "displayName": "State Machine Audit",
-      "source": "./plugins/state-machine-audit",
-      "description": "Audit a codebase for implicit state machines and their failure states, with a state machines doc, agent guidance and one issue draft per confirmed failure."
-    },
-    {
       "name": "repo-standards",
       "displayName": "Repo Standards",
       "source": "./plugins/repo-standards",
       "description": "Sets up formatting, linting, tests and CI gates in a repo from the KrishRVH/standards catalog, applying only the profiles the repo uses."
-    },
-    {
-      "name": "ci-cleanup",
-      "displayName": "CI Cleanup",
-      "source": "./plugins/ci-cleanup",
-      "description": "Finds and fixes common CI pitfalls: job ordering, clone size, superseded runs, polling instead of completion events, and flaky tests."
-    },
-    {
-      "name": "native-ui-conventions",
-      "displayName": "Native UI Conventions",
-      "source": "./plugins/native-ui-conventions",
-      "description": "Follows each platform's UI conventions, starting with per-platform casing (Title Case on macOS, sentence case on Windows)."
-    },
-    {
-      "name": "pr-merge-hygiene",
-      "displayName": "PR Merge Hygiene",
-      "source": "./plugins/pr-merge-hygiene",
-      "description": "Keeps pull requests mergeable under squash merging: no stacking, conflict checks before ready and after other merges, and version bumps in the same PR."
     },
     {
       "name": "visual-deliverables",
@@ -53,12 +29,31 @@
       "author": { "name": "Maze" },
       "homepage": "https://github.com/caldoai/skills",
       "license": "MIT"
+    },
+    {
+      "name": "prune-tests",
+      "displayName": "Prune Tests",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/caldoai/skills.git",
+        "path": "skills"
+      },
+      "strict": false,
+      "skills": ["./prune-tests"],
+      "description": "Prune tests that guard no behavior.",
+      "author": { "name": "Maze" },
+      "homepage": "https://github.com/caldoai/skills",
+      "license": "MIT"
     }
   ],
   "renames": {
     "pr-workflow": "draft-review-ready",
     "draft-review-ready": null,
     "my-skills": null,
-    "dependency-alerts": null
+    "dependency-alerts": null,
+    "state-machine-audit": null,
+    "ci-cleanup": null,
+    "native-ui-conventions": null,
+    "pr-merge-hygiene": null
   }
 }

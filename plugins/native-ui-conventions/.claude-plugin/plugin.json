@@ -1,9 +1,0 @@
-{
-  "name": "native-ui-conventions",
-  "displayName": "Native UI Conventions",
-  "version": "0.1.0",
-  "description": "Follows each platform's UI conventions, starting with per-platform casing (Title Case on macOS, sentence case on Windows).",
-  "author": { "name": "Trae Stevens" },
-  "license": "MIT",
-  "keywords": ["ui", "macos", "windows", "native"]
-}

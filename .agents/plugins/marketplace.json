@@ -5,58 +5,10 @@
   },
   "plugins": [
     {
-      "name": "state-machine-audit",
-      "source": {
-        "source": "local",
-        "path": "./plugins/state-machine-audit"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "category": "Developer Tools"
-    },
-    {
       "name": "repo-standards",
       "source": {
         "source": "local",
         "path": "./plugins/repo-standards"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "category": "Developer Tools"
-    },
-    {
-      "name": "ci-cleanup",
-      "source": {
-        "source": "local",
-        "path": "./plugins/ci-cleanup"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "category": "Developer Tools"
-    },
-    {
-      "name": "native-ui-conventions",
-      "source": {
-        "source": "local",
-        "path": "./plugins/native-ui-conventions"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "category": "Developer Tools"
-    },
-    {
-      "name": "pr-merge-hygiene",
-      "source": {
-        "source": "local",
-        "path": "./plugins/pr-merge-hygiene"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -91,6 +43,29 @@
       "license": "MIT",
       "interface": {
         "displayName": "Untangle Codebase",
+        "developerName": "Maze"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "prune-tests",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/caldoai/skills.git"
+      },
+      "skills": "./skills/prune-tests",
+      "description": "Prune tests that guard no behavior.",
+      "author": {
+        "name": "Maze"
+      },
+      "homepage": "https://github.com/caldoai/skills",
+      "license": "MIT",
+      "interface": {
+        "displayName": "Prune Tests",
         "developerName": "Maze"
       },
       "policy": {

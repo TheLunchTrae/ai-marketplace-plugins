@@ -14,17 +14,13 @@ When moving from cloud installs, reinstall these plugins from the `thelunchtrae`
 
 ```
 /plugin marketplace add TheLunchTrae/ai-marketplace-plugins
-/plugin install state-machine-audit@thelunchtrae
 /plugin install repo-standards@thelunchtrae
-/plugin install ci-cleanup@thelunchtrae
-/plugin install native-ui-conventions@thelunchtrae
-/plugin install pr-merge-hygiene@thelunchtrae
 /plugin install visual-deliverables@thelunchtrae
 ```
 
 Plugins update when their `version` in `plugin.json` changes. Turn on auto-update for this marketplace in `/plugin`, or run `/plugin marketplace update thelunchtrae`.
 
-I removed `draft-review-ready` (originally `pr-workflow`) and `dependency-alerts`, and split `my-skills` into one plugin per skill. See [Removed plugins](#removed-plugins) if you have any of them installed.
+If you have a plugin that is no longer listed here, see [Removed plugins](#removed-plugins).
 
 ### Codex
 
@@ -32,47 +28,32 @@ Use a Codex release with native plugin marketplace support (`codex plugin --help
 
 ```sh
 codex plugin marketplace add TheLunchTrae/ai-marketplace-plugins
-codex plugin add state-machine-audit@thelunchtrae
 codex plugin add repo-standards@thelunchtrae
-codex plugin add ci-cleanup@thelunchtrae
-codex plugin add native-ui-conventions@thelunchtrae
-codex plugin add pr-merge-hygiene@thelunchtrae
 codex plugin add visual-deliverables@thelunchtrae
 ```
 
-Start a new session after installing. Ask for a skill in plain words or select it with `$` in Codex's skill picker, for example `$state-machine-audit:state-machine-audit`.
+Start a new session after installing. Ask for a skill in plain words or select it with `$` in Codex's skill picker, for example `$repo-standards:repo-standards`.
 
 To update the Git marketplace, run `codex plugin marketplace upgrade thelunchtrae`, then `codex plugin add <plugin>@thelunchtrae` for each plugin you want to refresh and start a new session.
 
 ## Plugins
 
-- [State Machine Audit](plugins/state-machine-audit) (`state-machine-audit`): finds implicit state machines and their failure states, writes a state machines doc and agent guidance, and drafts one issue per confirmed failure.
 - [Repo Standards](plugins/repo-standards) (`repo-standards`): sets up formatting, linting, tests and CI gates in a repo from the KrishRVH/standards catalog.
-- [CI Cleanup](plugins/ci-cleanup/skills/ci-cleanup/SKILL.md) (`ci-cleanup`): finds and fixes common CI pitfalls: job ordering, clone size, superseded runs, polling instead of completion events, and flaky tests.
-- [Native UI Conventions](plugins/native-ui-conventions/skills/native-ui-conventions/SKILL.md) (`native-ui-conventions`): follows each platform's UI conventions, starting with per-platform casing (Title Case on macOS, sentence case on Windows).
-- [PR Merge Hygiene](plugins/pr-merge-hygiene/skills/pr-merge-hygiene/SKILL.md) (`pr-merge-hygiene`): keeps pull requests mergeable under squash merging: no stacking, conflict checks before ready and after other merges, and version bumps in the same PR.
 - [Visual Deliverables](plugins/visual-deliverables/skills/visual-deliverables/SKILL.md) (`visual-deliverables`): shares mock-ups, screenshots and videos of visual changes in chat (mp4, never webm) without committing them.
 
 ## Removed plugins
 
-`draft-review-ready` (originally `pr-workflow`) and `dependency-alerts` are gone. `my-skills` is now four plugins, one per skill: `ci-cleanup`, `native-ui-conventions`, `pr-merge-hygiene` and `visual-deliverables`. Update the marketplace, uninstall the leftover copies, then install the new plugins you want.
+I removed `draft-review-ready` (originally `pr-workflow`), `my-skills`, `dependency-alerts`, `state-machine-audit`, `ci-cleanup`, `native-ui-conventions` and `pr-merge-hygiene`. `visual-deliverables` used to be part of `my-skills`.
 
-In Claude Code, the marketplace update disables the old plugins and the uninstall removes them:
-
-```
-/plugin marketplace update thelunchtrae
-/plugin uninstall draft-review-ready@thelunchtrae
-/plugin uninstall my-skills@thelunchtrae
-/plugin uninstall dependency-alerts@thelunchtrae
-```
-
-In Codex, installed copies stay enabled until they're removed, even though the marketplace no longer lists them:
+Claude Code disables installed copies when the marketplace updates, and Codex keeps them on. To uninstall the leftovers:
 
 ```sh
+claude plugin marketplace update thelunchtrae
 codex plugin marketplace upgrade thelunchtrae
-codex plugin remove draft-review-ready@thelunchtrae
-codex plugin remove my-skills@thelunchtrae
-codex plugin remove dependency-alerts@thelunchtrae
+for p in draft-review-ready my-skills dependency-alerts state-machine-audit ci-cleanup native-ui-conventions pr-merge-hygiene; do
+  claude plugin uninstall $p@thelunchtrae
+  codex plugin remove $p@thelunchtrae
+done
 ```
 
 `draft-review-ready`'s saved review state in `~/.claude/pr-workflow/` and `~/.codex/pr-workflow/` can be deleted too.
@@ -84,7 +65,6 @@ codex plugin remove dependency-alerts@thelunchtrae
 | Marketplace | `.claude-plugin/marketplace.json` | `.agents/plugins/marketplace.json` |
 | Plugin metadata | `plugins/<name>/.claude-plugin/plugin.json` | `plugins/<name>/.codex-plugin/plugin.json` |
 | Skills | Shared `skills/<name>/SKILL.md`; `/plugin:skill` | Same files; select with `$` or ask in plain words |
-| Audit verifier | Registered `state-machine-verifier` agent | General-purpose subagent given the same verifier instructions |
 
 The plugins otherwise behave the same on both hosts. Node 18+ is needed for the repo standards helper and the repository checks.
 
@@ -93,8 +73,9 @@ The plugins otherwise behave the same on both hosts. Node 18+ is needed for the 
 I didn't write these. They're listed here so everything I use installs from one marketplace, and each one still comes from its author's repository.
 
 - [Untangle Codebase](https://github.com/caldoai/skills/blob/main/skills/untangle-codebase/SKILL.md) (`untangle-codebase`): refactors a whole codebase in one pass so agents read less per change and break less. By Maze, from [caldoai/skills](https://github.com/caldoai/skills), MIT.
+- [Prune Tests](https://github.com/caldoai/skills/blob/main/skills/prune-tests/SKILL.md) (`prune-tests`): removes tests that guard no behavior. Also by Maze, from the same repository, MIT.
 
-Install with `/plugin install untangle-codebase@thelunchtrae` in Claude Code or `codex plugin add untangle-codebase@thelunchtrae` in Codex.
+Install with `/plugin install <plugin>@thelunchtrae` in Claude Code or `codex plugin add <plugin>@thelunchtrae` in Codex.
 
 Claude Code and Codex fetch the author's latest version when the plugin is installed or updated. claude.ai keeps the copy it synced until this repository gets a new commit and I use Check for updates ([anthropics/claude-code#101242](https://github.com/anthropics/claude-code/issues/101242)).
 

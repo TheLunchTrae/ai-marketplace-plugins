@@ -15,11 +15,7 @@ const check = args.includes('--check');
 const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 const marketplace = read('.claude-plugin/marketplace.json');
 const presentation = {
-  'state-machine-audit': 'Audit state machine failures',
   'repo-standards': 'Apply repository standards',
-  'ci-cleanup': 'Find and fix CI pitfalls',
-  'native-ui-conventions': 'Follow platform UI conventions',
-  'pr-merge-hygiene': 'Keep pull requests mergeable',
   'visual-deliverables': 'Share visuals for UI changes',
 };
 let stale = false;

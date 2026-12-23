@@ -1,9 +1,0 @@
-{
-  "name": "pr-merge-hygiene",
-  "displayName": "PR Merge Hygiene",
-  "version": "0.1.0",
-  "description": "Keeps pull requests mergeable under squash merging: no stacking, conflict checks before ready and after other merges, and version bumps in the same PR.",
-  "author": { "name": "Trae Stevens" },
-  "license": "MIT",
-  "keywords": ["pull-requests", "squash-merge", "git"]
-}
