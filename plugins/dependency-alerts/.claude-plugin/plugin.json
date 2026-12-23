@@ -1,9 +1,0 @@
-{
-  "name": "dependency-alerts",
-  "displayName": "Dependency Alerts",
-  "version": "0.1.0",
-  "description": "Fixes vulnerable dependency alerts by updating rather than overriding, and leaves dev-only alerts for me to dismiss.",
-  "author": { "name": "Trae Stevens" },
-  "license": "MIT",
-  "keywords": ["dependencies", "security", "dependabot"]
-}

@@ -52,7 +52,6 @@ test('both marketplaces expose every self-contained plugin with matching identit
     'state-machine-audit': { displayName: 'State Machine Audit', skills: ['state-machine-audit'] },
     'repo-standards': { displayName: 'Repo Standards', skills: ['repo-standards'] },
     'ci-cleanup': { displayName: 'CI Cleanup', skills: ['ci-cleanup'] },
-    'dependency-alerts': { displayName: 'Dependency Alerts', skills: ['dependency-alerts'] },
     'native-ui-conventions': { displayName: 'Native UI Conventions', skills: ['native-ui-conventions'] },
     'pr-merge-hygiene': { displayName: 'PR Merge Hygiene', skills: ['pr-merge-hygiene'] },
     'visual-deliverables': { displayName: 'Visual Deliverables', skills: ['visual-deliverables'] },
