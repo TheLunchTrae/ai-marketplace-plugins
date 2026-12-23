@@ -1,0 +1,23 @@
+{
+  "name": "visual-deliverables",
+  "version": "0.1.0",
+  "description": "Shares mock-ups, screenshots and videos of visual changes in chat (mp4, never webm) without committing them.",
+  "author": {
+    "name": "Trae Stevens"
+  },
+  "license": "MIT",
+  "keywords": [
+    "screenshots",
+    "mock-ups",
+    "ui"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Visual Deliverables",
+    "shortDescription": "Share visuals for UI changes",
+    "longDescription": "Shares mock-ups, screenshots and videos of visual changes in chat (mp4, never webm) without committing them.",
+    "developerName": "Trae Stevens",
+    "category": "Developer Tools",
+    "capabilities": []
+  }
+}

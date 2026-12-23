@@ -1,0 +1,23 @@
+{
+  "name": "pr-merge-hygiene",
+  "version": "0.1.0",
+  "description": "Keeps pull requests mergeable under squash merging: no stacking, conflict checks before ready and after other merges, and version bumps in the same PR.",
+  "author": {
+    "name": "Trae Stevens"
+  },
+  "license": "MIT",
+  "keywords": [
+    "pull-requests",
+    "squash-merge",
+    "git"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PR Merge Hygiene",
+    "shortDescription": "Keep pull requests mergeable",
+    "longDescription": "Keeps pull requests mergeable under squash merging: no stacking, conflict checks before ready and after other merges, and version bumps in the same PR.",
+    "developerName": "Trae Stevens",
+    "category": "Developer Tools",
+    "capabilities": []
+  }
+}

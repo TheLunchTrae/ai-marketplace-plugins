@@ -16,10 +16,34 @@
       "description": "Sets up formatting, linting, tests and CI gates in a repo from the KrishRVH/standards catalog, applying only the profiles the repo uses."
     },
     {
-      "name": "my-skills",
-      "displayName": "Trae's Skills",
-      "source": "./plugins/my-skills",
-      "description": "My general-purpose skills, in one plugin so they come with me to any session."
+      "name": "ci-cleanup",
+      "displayName": "CI Cleanup",
+      "source": "./plugins/ci-cleanup",
+      "description": "Finds and fixes common CI pitfalls: job ordering, clone size, superseded runs, polling instead of completion events, and flaky tests."
+    },
+    {
+      "name": "dependency-alerts",
+      "displayName": "Dependency Alerts",
+      "source": "./plugins/dependency-alerts",
+      "description": "Fixes vulnerable dependency alerts by updating rather than overriding, and leaves dev-only alerts for me to dismiss."
+    },
+    {
+      "name": "native-ui-conventions",
+      "displayName": "Native UI Conventions",
+      "source": "./plugins/native-ui-conventions",
+      "description": "Follows each platform's UI conventions, starting with per-platform casing (Title Case on macOS, sentence case on Windows)."
+    },
+    {
+      "name": "pr-merge-hygiene",
+      "displayName": "PR Merge Hygiene",
+      "source": "./plugins/pr-merge-hygiene",
+      "description": "Keeps pull requests mergeable under squash merging: no stacking, conflict checks before ready and after other merges, and version bumps in the same PR."
+    },
+    {
+      "name": "visual-deliverables",
+      "displayName": "Visual Deliverables",
+      "source": "./plugins/visual-deliverables",
+      "description": "Shares mock-ups, screenshots and videos of visual changes in chat (mp4, never webm) without committing them."
     },
     {
       "name": "untangle-codebase",
@@ -39,6 +63,7 @@
   ],
   "renames": {
     "pr-workflow": "draft-review-ready",
-    "draft-review-ready": null
+    "draft-review-ready": null,
+    "my-skills": null
   }
 }

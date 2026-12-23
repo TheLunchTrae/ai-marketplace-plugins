@@ -29,10 +29,58 @@
       "category": "Developer Tools"
     },
     {
-      "name": "my-skills",
+      "name": "ci-cleanup",
       "source": {
         "source": "local",
-        "path": "./plugins/my-skills"
+        "path": "./plugins/ci-cleanup"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "dependency-alerts",
+      "source": {
+        "source": "local",
+        "path": "./plugins/dependency-alerts"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "native-ui-conventions",
+      "source": {
+        "source": "local",
+        "path": "./plugins/native-ui-conventions"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "pr-merge-hygiene",
+      "source": {
+        "source": "local",
+        "path": "./plugins/pr-merge-hygiene"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "visual-deliverables",
+      "source": {
+        "source": "local",
+        "path": "./plugins/visual-deliverables"
       },
       "policy": {
         "installation": "AVAILABLE",
