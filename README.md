@@ -54,6 +54,18 @@ To update the Git marketplace, run `codex plugin marketplace upgrade thelunchtra
 - [Repo Standards](plugins/repo-standards) (`repo-standards`): sets up formatting, linting, tests and CI gates in a repo from the KrishRVH/standards catalog.
 - [Trae's Skills](plugins/my-skills) (`my-skills`): my general-purpose skills, so they come with me to any session. See its README for how to add one.
 
+### By others
+
+I didn't write these. They're listed here so everything I use installs from one marketplace, and each one still comes from its author's repository.
+
+- [Untangle Codebase](https://github.com/caldoai/skills/blob/main/skills/untangle-codebase/SKILL.md) (`untangle-codebase`): refactors a whole codebase in one pass so agents read less per change and break less. By Maze, from [caldoai/skills](https://github.com/caldoai/skills), MIT.
+
+Install with `/plugin install untangle-codebase@thelunchtrae` in Claude Code or `codex plugin add untangle-codebase@thelunchtrae` in Codex.
+
+Claude Code and Codex fetch the author's latest version when the plugin is installed or updated. claude.ai keeps the copy it synced until this repository gets a new commit and I use Check for updates ([anthropics/claude-code#101242](https://github.com/anthropics/claude-code/issues/101242)).
+
+To add another, give it an entry in `.claude-plugin/marketplace.json` with a `git-subdir` source and one skill, like `untangle-codebase`, then run the commands under [Maintain and publish](#maintain-and-publish).
+
 ## Host differences
 
 | Component | Claude Code | Codex |

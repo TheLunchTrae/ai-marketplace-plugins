@@ -36,8 +36,31 @@ function write(file, value) {
   }
 }
 
+const policy = { installation: 'AVAILABLE', authentication: 'ON_USE' };
+const category = 'Developer Tools';
+
+function linkedPlugin({ name, displayName, source, skills, description, author, homepage, license }) {
+  if (source.source !== 'git-subdir' || skills?.length !== 1) {
+    throw new Error(`Expected a git-subdir source with one skill for ${name}`);
+  }
+  return {
+    name,
+    // Codex doesn't load a skill whose folder is outside a skills/ directory, so it gets the whole repository.
+    source: { source: 'url', url: source.url },
+    skills: `./${path.posix.join(source.path, skills[0])}`,
+    description,
+    author,
+    homepage,
+    license,
+    interface: { displayName, developerName: author.name },
+    policy,
+    category,
+  };
+}
+
 const plugins = marketplace.plugins.map((entry) => {
-  // This repository publishes self-contained plugins from local subdirectories.
+  if (typeof entry.source === 'object') return linkedPlugin(entry);
+  // My own plugins are self-contained in local subdirectories.
   if (entry.source !== `./plugins/${entry.name}`) {
     throw new Error(`Expected ./plugins/${entry.name} as the source of ${entry.name}`);
   }
@@ -57,7 +80,7 @@ const plugins = marketplace.plugins.map((entry) => {
       shortDescription,
       longDescription: metadata.description,
       developerName: metadata.author.name,
-      category: 'Developer Tools',
+      category,
       capabilities: [],
     },
   };
@@ -65,8 +88,8 @@ const plugins = marketplace.plugins.map((entry) => {
   return {
     name: entry.name,
     source: { source: 'local', path: entry.source },
-    policy: { installation: 'AVAILABLE', authentication: 'ON_USE' },
-    category: manifest.interface.category,
+    policy,
+    category,
   };
 });
 
