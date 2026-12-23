@@ -4,12 +4,6 @@
   "metadata": { "description": "Trae's plugins." },
   "plugins": [
     {
-      "name": "draft-review-ready",
-      "displayName": "Draft-Review-Ready PR Workflow",
-      "source": "./plugins/draft-review-ready",
-      "description": "Pull request workflow: draft first, independent reviewer loop, ready after approval, and a Stop hook that keeps sessions from ending a turn mid-review."
-    },
-    {
       "name": "state-machine-audit",
       "displayName": "State Machine Audit",
       "source": "./plugins/state-machine-audit",
@@ -29,6 +23,7 @@
     }
   ],
   "renames": {
-    "pr-workflow": "draft-review-ready"
+    "pr-workflow": "draft-review-ready",
+    "draft-review-ready": null
   }
 }

@@ -15,7 +15,6 @@ const check = args.includes('--check');
 const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 const marketplace = read('.claude-plugin/marketplace.json');
 const presentation = {
-  'draft-review-ready': 'Review PRs before handoff',
   'state-machine-audit': 'Audit state machine failures',
   'repo-standards': 'Apply repository standards',
   'my-skills': "Trae's development skills",
@@ -51,7 +50,6 @@ const plugins = marketplace.plugins.map((entry) => {
   const manifest = {
     ...metadata,
     skills: './skills/',
-    ...(entry.name === 'draft-review-ready' ? { hooks: './hooks/codex.json' } : {}),
     interface: {
       displayName,
       shortDescription,
