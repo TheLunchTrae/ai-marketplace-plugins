@@ -1,27 +1,25 @@
 # Trae's Agent Plugins
 
-My plugins, published from this repository as a marketplace named `thelunchtrae`. The plugins share skills, references and scripts, with separate manifests and hook configuration for each host.
+My plugins, published from this repository as a marketplace named `thelunchtrae`. The plugins share skills, references and scripts, with separate manifests for each host.
 
 ## Install
 
 ### Codex app
 
-Add `https://github.com/TheLunchTrae/ai-marketplace-plugins` as a marketplace in the app's Plugins settings. The marketplace appears as **Trae's Agent Plugins** (`thelunchtrae`). Install these four existing plugins to get all eight of my personal cloud skills:
+Add `https://github.com/TheLunchTrae/ai-marketplace-plugins` as a marketplace in the app's Plugins settings. The marketplace appears as **Trae's Agent Plugins** (`thelunchtrae`). Install these three plugins to get all seven of my personal cloud skills:
 
 | Display name | Plugin ID | Included skills |
 | --- | --- | --- |
-| Draft-Review-Ready PR Workflow | `draft-review-ready` | PR workflow |
 | State Machine Audit | `state-machine-audit` | State machine audit |
 | Repo Standards | `repo-standards` | Repo standards |
 | Trae's Skills | `my-skills` | CI cleanup, dependency alerts, native UI conventions, PR merge hygiene, visual deliverables |
 
-The display names match my personal cloud plugins, and the existing plugin IDs stay the same. When moving from cloud installs, reinstall these plugins from the `thelunchtrae` marketplace, remove the old cloud installations, and start a new session so the skills and hooks load once. The repository's four plugins are the maintained source for these workflows.
+The display names match my personal cloud plugins, and the existing plugin IDs stay the same. When moving from cloud installs, reinstall these plugins from the `thelunchtrae` marketplace, remove the old cloud installations, and start a new session so the skills load once. The repository's three plugins are the maintained source for these workflows.
 
 ### Claude Code
 
 ```
 /plugin marketplace add TheLunchTrae/ai-marketplace-plugins
-/plugin install draft-review-ready@thelunchtrae
 /plugin install state-machine-audit@thelunchtrae
 /plugin install repo-standards@thelunchtrae
 /plugin install my-skills@thelunchtrae
@@ -29,30 +27,48 @@ The display names match my personal cloud plugins, and the existing plugin IDs s
 
 Plugins update when their `version` in `plugin.json` changes. Turn on auto-update for this marketplace in `/plugin`, or run `/plugin marketplace update thelunchtrae`.
 
-`pr-workflow` is now `draft-review-ready`. If you installed it under the old name, see [Renamed from pr-workflow](plugins/draft-review-ready/README.md#renamed-from-pr-workflow).
+I removed `draft-review-ready` (originally `pr-workflow`). See [Removed plugins](#removed-plugins) if you have it installed.
 
 ### Codex
 
-Use a Codex release with native plugin marketplace and hook support (`codex plugin --help`). The repository is now `ai-marketplace-plugins`; the marketplace name remains `thelunchtrae`.
+Use a Codex release with native plugin marketplace support (`codex plugin --help`). The repository is now `ai-marketplace-plugins`; the marketplace name remains `thelunchtrae`.
 
 ```sh
 codex plugin marketplace add TheLunchTrae/ai-marketplace-plugins
-codex plugin add draft-review-ready@thelunchtrae
 codex plugin add state-machine-audit@thelunchtrae
 codex plugin add repo-standards@thelunchtrae
 codex plugin add my-skills@thelunchtrae
 ```
 
-Start a new session after installing. Ask for a skill in plain words or select it with `$` in Codex's skill picker, for example `$draft-review-ready:pr-workflow` or `$state-machine-audit:state-machine-audit`. Review and enable the PR workflow's hooks in `/hooks` if Codex asks for trust; the workflow instructions still apply when hooks are disabled.
+Start a new session after installing. Ask for a skill in plain words or select it with `$` in Codex's skill picker, for example `$state-machine-audit:state-machine-audit`.
 
 To update the Git marketplace, run `codex plugin marketplace upgrade thelunchtrae`, then `codex plugin add <plugin>@thelunchtrae` for each plugin you want to refresh and start a new session.
 
 ## Plugins
 
-- [Draft-Review-Ready PR Workflow](plugins/draft-review-ready) (`draft-review-ready`): draft-first pull requests with an independent reviewer loop, and a Stop hook that keeps sessions from ending a turn mid-review.
 - [State Machine Audit](plugins/state-machine-audit) (`state-machine-audit`): finds implicit state machines and their failure states, writes a state machines doc and agent guidance, and drafts one issue per confirmed failure.
 - [Repo Standards](plugins/repo-standards) (`repo-standards`): sets up formatting, linting, tests and CI gates in a repo from the KrishRVH/standards catalog.
 - [Trae's Skills](plugins/my-skills) (`my-skills`): my general-purpose skills, so they come with me to any session. See its README for how to add one.
+
+## Removed plugins
+
+`draft-review-ready` (originally `pr-workflow`) is gone. Update the marketplace, then uninstall the leftover copy.
+
+In Claude Code, the marketplace update disables it and the uninstall removes it:
+
+```
+/plugin marketplace update thelunchtrae
+/plugin uninstall draft-review-ready@thelunchtrae
+```
+
+In Codex, an installed copy stays enabled until it's removed, even though the marketplace no longer lists it:
+
+```sh
+codex plugin marketplace upgrade thelunchtrae
+codex plugin remove draft-review-ready@thelunchtrae
+```
+
+Its saved review state in `~/.claude/pr-workflow/` and `~/.codex/pr-workflow/` can be deleted too.
 
 ## Host differences
 
@@ -61,10 +77,9 @@ To update the Git marketplace, run `codex plugin marketplace upgrade thelunchtra
 | Marketplace | `.claude-plugin/marketplace.json` | `.agents/plugins/marketplace.json` |
 | Plugin metadata | `plugins/<name>/.claude-plugin/plugin.json` | `plugins/<name>/.codex-plugin/plugin.json` |
 | Skills | Shared `skills/<name>/SKILL.md`; `/plugin:skill` | Same files; select with `$` or ask in plain words |
-| PR workflow hooks | `hooks/hooks.json`; automatic tracking of successful PR commands | `hooks/codex.json`; standalone `draft` marker after creation and `ready` or `closed` markers after verifying success |
 | Audit verifier | Registered `state-machine-verifier` agent | General-purpose subagent given the same verifier instructions |
 
-The PR workflow's [README](plugins/draft-review-ready/README.md#codex) explains Codex's payload limits and state directory. The other plugins share their behavior across hosts. Node 18+ is needed for the PR hooks, the repo standards helper and the repository checks.
+The plugins otherwise behave the same on both hosts. Node 18+ is needed for the repo standards helper and the repository checks.
 
 ## Maintain and publish
 

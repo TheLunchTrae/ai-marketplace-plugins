@@ -24,19 +24,19 @@ test('version drift fails checks without writing and regeneration repairs it', (
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'plugin sync with spaces-'));
   t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
   fs.cpSync(root, temp, { recursive: true, filter: (source) => path.basename(source) !== '.git' });
-  const file = 'plugins/draft-review-ready/.claude-plugin/plugin.json';
+  const file = 'plugins/my-skills/.claude-plugin/plugin.json';
   const canonical = read(file, temp);
   canonical.version = '9.8.7';
   fs.writeFileSync(path.join(temp, file), JSON.stringify(canonical));
   let result = sync(temp, true);
   assert.ifError(result.error);
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /Out of date: plugins\/draft-review-ready\/\.codex-plugin\/plugin.json/);
-  assert.notEqual(read('plugins/draft-review-ready/.codex-plugin/plugin.json', temp).version, '9.8.7');
+  assert.match(result.stderr, /Out of date: plugins\/my-skills\/\.codex-plugin\/plugin.json/);
+  assert.notEqual(read('plugins/my-skills/.codex-plugin/plugin.json', temp).version, '9.8.7');
   result = sync(temp);
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(read('plugins/draft-review-ready/.codex-plugin/plugin.json', temp).version, '9.8.7');
+  assert.equal(read('plugins/my-skills/.codex-plugin/plugin.json', temp).version, '9.8.7');
   assert.equal(sync(temp, true).status, 0);
 });
 
@@ -48,7 +48,6 @@ test('both marketplaces expose every self-contained plugin with matching identit
   assert.deepEqual(claude.plugins.map((p) => p.name).sort(), directories);
   assert.deepEqual(codex.plugins.map((p) => p.name).sort(), directories);
   const personalPlugins = {
-    'draft-review-ready': { displayName: 'Draft-Review-Ready PR Workflow', skills: ['pr-workflow'] },
     'state-machine-audit': { displayName: 'State Machine Audit', skills: ['state-machine-audit'] },
     'repo-standards': { displayName: 'Repo Standards', skills: ['repo-standards'] },
     'my-skills': {
@@ -70,19 +69,6 @@ test('both marketplaces expose every self-contained plugin with matching identit
     assert.ok(native.interface.shortDescription.length <= 30);
     assert.ok(fs.readdirSync(path.join(pluginRoot, native.skills)).some((skill) => fs.existsSync(path.join(pluginRoot, native.skills, skill, 'SKILL.md'))));
     assert.ok(!fs.existsSync(path.join(pluginRoot, 'plugin.json')), 'a portable root manifest would suppress native hook loading');
-    if (native.hooks) {
-      const hooks = read(native.hooks, pluginRoot).hooks;
-      assert.deepEqual(Object.keys(hooks).sort(), ['PostToolUse', 'Stop', 'UserPromptSubmit']);
-      for (const groups of Object.values(hooks)) {
-        for (const group of groups) {
-          for (const handler of group.hooks) {
-            assert.match(handler.command, /\$\{PLUGIN_ROOT\}\/scripts\/pr-workflow\.mjs/);
-            assert.match(handler.commandWindows, /%PLUGIN_ROOT%\/scripts\/pr-workflow\.mjs/);
-            assert.ok(handler.command.endsWith('--host=codex'));
-          }
-        }
-      }
-    }
   }
 });
 
@@ -113,7 +99,6 @@ test('Codex discovers and installs every plugin from the shared Git marketplace 
     for (const skill of fs.readdirSync(path.join(installed.installedPath, native.skills))) {
       assert.ok(fs.existsSync(path.join(installed.installedPath, native.skills, skill, 'SKILL.md')));
     }
-    if (native.hooks) assert.ok(fs.existsSync(path.join(installed.installedPath, native.hooks)));
     if (entry.name === 'state-machine-audit') {
       assert.ok(fs.existsSync(path.join(installed.installedPath, 'agents/state-machine-verifier.md')));
     }
